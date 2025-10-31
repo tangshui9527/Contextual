@@ -1,0 +1,39 @@
+# 忽略文件配置
+# Android项目常用的忽略模式
+
+# Gradle
+.gradle
+build/
+.gradle/
+.gradle-build-output.txt
+
+# Android
+*.apk
+*.ap_
+*.aab
+*.apks
+*.apex
+local.properties
+*.keystore
+*.jks
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log
+log.txt
+
+# 临时文件
+*.tmp
+temp/
+
+# 网络安全配置
+# （如果使用HTTP而不是HTTPS）
+# network_security_config.xml
