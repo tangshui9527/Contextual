@@ -1,113 +1,170 @@
-# Contextual - 中级英语学习App
+# Contextual - English Learning App for Intermediate Learners
 
-一个创新的安卓应用程序，专为中级英语学习者（B1/B2级别）设计，帮助用户通过拍照识别英文文本并提供纯英文的上下文释义。
+[![Android](https://img.shields.io/badge/Platform-Android-green.svg)](https://www.android.com/)
+[![Kotlin](https://img.shields.io/badge/Language-Kotlin-blue.svg)](https://kotlinlang.org/)
+[![Jetpack Compose](https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4.svg)](https://developer.android.com/jetpack/compose)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-## 🎯 项目特色
+**Contextual** is an innovative Android application designed for intermediate English learners (B1/B2 level). It helps users learn English through camera-based text recognition, providing English-only contextual definitions.
 
-- **纯英文学习**: 避免中文翻译，培养英语思维
-- **智能OCR**: 实时识别图片中的英文文本
-- **划线选词**: 直观的手指划线选择单词方式
-- **上下文理解**: 提供单词在具体语境中的解释
-- **AI驱动**: 基于大型语言模型的智能释义
+---
 
-## 📱 核心功能
+## 🎯 Features
 
-### 1. 拍照识别
-- 使用Google ML Kit进行高精度OCR识别
-- 支持实时相机预览和相册图片
-- 返回文本及其精确位置信息
+- **English-Only Learning**: Avoid Chinese translations, develop English thinking
+- **Smart OCR**: Real-time English text recognition from images
+- **Gesture Selection**: Intuitive finger-swipe word selection
+- **Context Understanding**: Provides definitions based on specific context
+- **AI-Powered**: Intelligent definitions powered by Large Language Models
 
-### 2. 划线选词
-- 手指在图片上划线选择单词
-- 智能映射到OCR识别的文本元素
-- 支持快速选择多个单词
+## 📱 Core Functionality
 
-### 3. 上下文提取
-- 自动提取包含选中文本的完整句子
-- 智能的句子边界检测算法
-- 相关性匹配最合适的上下文
+### 1. Camera Recognition
+- High-precision OCR using Google ML Kit
+- Real-time camera preview and gallery image support
+- Returns text with precise position information
 
-### 4. AI释义
-- 调用大型语言模型提供英文解释
-- 简洁明了的1-2句释义
-- 适合中级学习者的语言难度
+### 2. Swipe Word Selection
+- Select words by swiping on the image
+- Intelligent mapping to OCR-recognized text elements
+- Support for quick selection of multiple words
 
-## 🛠 技术栈
+### 3. Context Extraction
+- Automatically extracts complete sentences containing selected words
+- Smart sentence boundary detection algorithm
+- Matches the most relevant context
 
-- **语言**: Kotlin
-- **UI框架**: Jetpack Compose
-- **OCR引擎**: Google ML Kit Text Recognition v2
-- **AI集成**: Gemini API / OpenAI GPT-4
-- **架构**: MVVM + Repository
-- **依赖注入**: Hilt
-- **状态管理**: Kotlin Flow + LiveData
+### 4. AI Definitions
+- English explanations powered by LLM (Gemini/GPT)
+- Concise 1-2 sentence definitions
+- Language difficulty suitable for intermediate learners
 
-## 📁 项目结构
+## 🛠 Tech Stack
+
+| Category | Technology |
+|----------|------------|
+| **Language** | Kotlin |
+| **UI Framework** | Jetpack Compose |
+| **OCR Engine** | Google ML Kit Text Recognition v2 |
+| **AI Integration** | Gemini API / OpenAI GPT-4 |
+| **Architecture** | MVVM + Repository |
+| **Dependency Injection** | Hilt |
+| **State Management** | Kotlin Flow + LiveData |
+| **Build System** | Gradle 8.2.0 |
+
+## 📁 Project Structure
 
 ```
 app/
-├── data/           # 数据层
-│   ├── local/      # 本地数据
-│   ├── remote/     # 网络数据
-│   └── repository/ # 数据仓库
-├── domain/         # 业务逻辑层
-├── ui/            # UI层
-│   ├── components/ # 可复用组件
-│   ├── screens/    # 页面
-│   └── theme/      # 主题
-├── util/          # 工具类
-└── di/            # 依赖注入
+├── data/           # Data Layer
+│   ├── local/      # Local data sources
+│   ├── remote/     # Remote data sources
+│   └── repository/ # Repositories
+├── domain/         # Business Logic Layer
+├── ui/             # UI Layer
+│   ├── components/ # Reusable Compose components
+│   ├── screens/    # App screens
+│   └── theme/      # App theming
+├── util/           # Utility classes
+└── di/             # Dependency Injection modules
 ```
 
-## 🚀 快速开始
+## 🚀 Getting Started
 
-### 环境要求
-- Android Studio Hedgehog | 2023.1.1
+### Prerequisites
+- Android Studio Hedgehog | 2023.1.1 or later
 - Android SDK 34
 - Kotlin 1.9.0
-- Gradle 8.2.0
+- JDK 17
 
-### 构建项目
+### Build Instructions
+
 ```bash
-# 克隆项目
+# Clone the repository
 git clone <repository-url>
 cd Contextual
 
-# 构建项目
+# Build debug APK
 ./gradlew assembleDebug
+
+# Run tests
+./gradlew test
 ```
 
-### 运行项目
-在Android Studio中打开项目，点击Run按钮或使用以下命令：
+### Run on Device
+
+1. Open the project in Android Studio
+2. Connect an Android device or start an emulator
+3. Click the Run button or execute:
+
 ```bash
 ./gradlew installDebug
 ```
 
-## 📋 开发指南
+### Configuration
 
-### 添加新功能
-1. 在`domain`层添加业务逻辑
-2. 在`data`层添加数据源
-3. 在`ui`层添加界面组件
-4. 更新`ViewModel`处理状态
+Before running, configure your API key:
+1. Open the app and navigate to Settings
+2. Enter your Gemini API key
+3. The key is saved locally and never committed to Git
 
-### 测试
+## 📋 Development Workflow
+
+### Adding New Features
+1. Add business logic in `domain` layer
+2. Add data sources in `data` layer
+3. Add UI components in `ui` layer
+4. Update `ViewModel` for state handling
+
+### Running Tests
 ```bash
-# 运行单元测试
+# Unit tests (JVM)
 ./gradlew test
 
-# 运行Android测试
+# Instrumentation tests (requires device)
 ./gradlew connectedAndroidTest
+
+# Lint check
+./gradlew lint
 ```
 
-## 🤝 贡献
+## 🤝 Contributing
 
-欢迎提交Issue和Pull Request！
+Contributions are welcome! Please follow these steps:
 
-## 📄 许可证
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
-本项目采用MIT许可证 - 查看[LICENSE](LICENSE)文件了解详情。
+Please read [AGENTS.md](AGENTS.md) for development guidelines.
 
-## 📞 联系方式
+## 📄 License
 
-如有问题或建议，请创建Issue或联系开发团队。
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 📞 Contact
+
+- Create an issue for bugs or feature requests
+- Contact the development team for questions
+
+---
+
+## 中文说明
+
+**Contextual** 是一款创新的 Android 应用程序，专为中级英语学习者（B1/B2 级别）设计。它通过拍照识别英文文本，提供纯英文的上下文释义，帮助用户培养英语思维。
+
+### 主要特色
+- ✅ 纯英文学习环境，避免中文翻译
+- ✅ 智能 OCR 识别图片中的英文
+- ✅ 直观的划线选词功能
+- ✅ 基于上下文的智能释义
+- ✅ AI 驱动的简洁解释
+
+### 快速开始
+1. 在 Android Studio 中打开项目
+2. 在设置中配置 Gemini API 密钥
+3. 运行应用到设备或模拟器
+
+详细文档请查看本 README 的英文部分。
